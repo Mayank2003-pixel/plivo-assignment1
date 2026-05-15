@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InspireWorks IVR Demo</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0a0d14;
+      --surface:   #111520;
+      --border:    #1e2535;
+      --accent:    #4f7cff;
+      --accent2:   #7c5cfc;
+      --green:     #22d3a5;
+      --red:       #ff5c7a;
+      --yellow:    #fbbf24;
+      --text:      #e2e8f0;
+      --muted:     #64748b;
+      --radius:    14px;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    /* ── Grid background ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 40px 40px;
+      opacity: 0.35;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 540px;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    /* ── Header ── */
+    .header {
+      text-align: center;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 1rem;
+    }
+
+    .logo-icon {
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .logo-text {
+      font-size: 1.3rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.4rem;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* ── Card ── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+    }
+
+    /* ── Flow diagram ── */
+    .flow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 1.75rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .flow-step {
+      background: rgba(79,124,255,0.08);
+      border: 1px solid rgba(79,124,255,0.2);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .flow-arrow {
+      color: var(--muted);
+      font-size: 0.75rem;
+    }
+
+    /* ── Form ── */
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.5rem;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .flag-prefix {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0 14px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    input[type="tel"] {
+      flex: 1;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="tel"]:focus {
+      border-color: var(--accent);
+    }
+
+    input[type="tel"]::placeholder { color: var(--muted); }
+
+    .hint {
+      margin-top: 0.5rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* ── Button ── */
+    .btn {
+      margin-top: 1.25rem;
+      width: 100%;
+      padding: 0.9rem;
+      border: none;
+      border-radius: 10px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff;
+      transition: opacity 0.2s, transform 0.1s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn:hover { opacity: 0.9; }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* ── Status ── */
+    .status {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    .status.show { display: flex; }
+
+    .status.loading {
+      background: rgba(251,191,36,0.08);
+      border: 1px solid rgba(251,191,36,0.25);
+      color: var(--yellow);
+    }
+
+    .status.success {
+      background: rgba(34,211,165,0.08);
+      border: 1px solid rgba(34,211,165,0.25);
+      color: var(--green);
+    }
+
+    .status.error {
+      background: rgba(255,92,122,0.08);
+      border: 1px solid rgba(255,92,122,0.25);
+      color: var(--red);
+    }
+
+    .spinner {
+      width: 16px; height: 16px;
+      border: 2px solid rgba(251,191,36,0.3);
+      border-top-color: var(--yellow);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── IVR Flow reference ── */
+    .ivr-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem 2rem;
+    }
+
+    .ivr-card h3 {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .ivr-tree {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.83rem;
+    }
+
+    .ivr-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .ivr-key {
+      background: rgba(79,124,255,0.1);
+      color: var(--accent);
+      border-radius: 5px;
+      padding: 1px 7px;
+      font-weight: 700;
+      font-size: 0.75rem;
+      min-width: 26px;
+      text-align: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .ivr-key.otp { background: rgba(124,92,252,0.12); color: var(--accent2); }
+    .ivr-key.green { background: rgba(34,211,165,0.1); color: var(--green); }
+
+    .ivr-label { color: var(--text); line-height: 1.5; }
+    .ivr-sub { color: var(--muted); font-size: 0.78rem; }
+
+    .indent { padding-left: 1.25rem; border-left: 1px dashed var(--border); margin-left: 12px; }
+
+    /* ── Footer ── */
+    .footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+
+    <!-- Header -->
+    <div class="header">
+      <div class="logo">
+        <div class="logo-icon">📞</div>
+        <span class="logo-text">InspireWorks</span>
+      </div>
+      <h1>IVR Demo</h1>
+      <p class="subtitle">Powered by Plivo Voice API</p>
+    </div>
+
+    <!-- Main card -->
+    <div class="card">
+      <!-- Flow strip -->
+      <div class="flow">
+        <span class="flow-step">Outbound Call</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-step">OTP Auth</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-step">Language</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-step">Action</span>
+      </div>
+
+      <!-- Form -->
+      <label for="phone">Destination Number</label>
+      <div class="input-row">
+        <div class="flag-prefix">🌍 E.164</div>
+        <input
+          type="tel"
+          id="phone"
+          placeholder="+14155551234"
+          autocomplete="tel"
+        />
+      </div>
+      <p class="hint">Include country code — e.g. +91 for India, +1 for US</p>
+
+      <button class="btn" id="callBtn" onclick="initiateCall()">
+        <span id="btnIcon">📲</span>
+        <span id="btnText">Initiate Outbound Call</span>
+      </button>
+
+      <!-- Status -->
+      <div class="status" id="status">
+        <div class="spinner" id="spinner"></div>
+        <span id="statusText"></span>
+      </div>
+    </div>
+
+    <!-- IVR reference -->
+    <div class="ivr-card">
+      <h3>IVR Call Flow Reference</h3>
+      <div class="ivr-tree">
+
+        <div class="ivr-row">
+          <span class="ivr-key otp">OTP</span>
+          <div>
+            <div class="ivr-label">Enter 4-digit OTP (DDMM birthdate)</div>
+            <div class="ivr-sub">Wrong OTP loops back to prompt</div>
+          </div>
+        </div>
+
+        <div class="ivr-row">
+          <span class="ivr-key green">✓</span>
+          <div>
+            <div class="ivr-label">Authentication successful</div>
+          </div>
+        </div>
+
+        <div class="ivr-row">
+          <span class="ivr-key">L1</span>
+          <div class="ivr-label">Language Selection</div>
+        </div>
+
+        <div class="indent">
+          <div class="ivr-row">
+            <span class="ivr-key">1</span>
+            <div class="ivr-label">English → Level 2 Menu</div>
+          </div>
+          <div class="ivr-row" style="margin-top:6px">
+            <span class="ivr-key">2</span>
+            <div class="ivr-label">Spanish → Level 2 Menu</div>
+          </div>
+        </div>
+
+        <div class="ivr-row" style="margin-top:4px">
+          <span class="ivr-key">L2</span>
+          <div class="ivr-label">Action Menu</div>
+        </div>
+
+        <div class="indent">
+          <div class="ivr-row">
+            <span class="ivr-key">1</span>
+            <div>
+              <div class="ivr-label">Play audio message</div>
+              <div class="ivr-sub">Returns to menu after playback</div>
+            </div>
+          </div>
+          <div class="ivr-row" style="margin-top:6px">
+            <span class="ivr-key">2</span>
+            <div class="ivr-label">Connect to live associate</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="footer">
+      InspireWorks IVR Demo &nbsp;·&nbsp; Built with Plivo Voice API
+    </div>
+  </div>
+
+  <script>
+    async function initiateCall() {
+      const phone = document.getElementById('phone').value.trim();
+      const btn   = document.getElementById('callBtn');
+      const status = document.getElementById('status');
+      const statusText = document.getElementById('statusText');
+      const spinner = document.getElementById('spinner');
+      const btnText = document.getElementById('btnText');
+      const btnIcon = document.getElementById('btnIcon');
+
+      if (!phone) {
+        showStatus('error', '⚠️ Please enter a phone number.');
+        return;
+      }
+
+      // Loading state
+      btn.disabled = true;
+      btnIcon.textContent = '⏳';
+      btnText.textContent = 'Initiating call…';
+      showStatus('loading', 'Connecting to Plivo…');
+      spinner.style.display = 'block';
+
+      try {
+        const res = await fetch('/api/call', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ to: phone }),
+        });
+
+        const data = await res.json();
+
+        if (data.success) {
+          showStatus('success', `✅ Call initiated! UUID: ${data.callUuid}`);
+          btnIcon.textContent = '✅';
+          btnText.textContent = 'Call Initiated';
+          setTimeout(() => {
+            btn.disabled = false;
+            btnIcon.textContent = '📲';
+            btnText.textContent = 'Initiate Outbound Call';
+          }, 5000);
+        } else {
+          throw new Error(data.error || 'Unknown error');
+        }
+      } catch (err) {
+        showStatus('error', `❌ ${err.message}`);
+        btn.disabled = false;
+        btnIcon.textContent = '📲';
+        btnText.textContent = 'Initiate Outbound Call';
+      }
+    }
+
+    function showStatus(type, msg) {
+      const el = document.getElementById('status');
+      const spinner = document.getElementById('spinner');
+      el.className = `status show ${type}`;
+      document.getElementById('statusText').textContent = msg;
+      spinner.style.display = type === 'loading' ? 'block' : 'none';
+    }
+
+    // Allow Enter key to submit
+    document.getElementById('phone').addEventListener('keydown', e => {
+      if (e.key === 'Enter') initiateCall();
+    });
+  </script>
+</body>
+</html>
